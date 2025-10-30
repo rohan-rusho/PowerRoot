@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="12dp"
+    android:background="@drawable/bg_background">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/titlePowerRoot"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="PowerRoot"
+        android:textColor="#FFFFFF"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="28dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Input Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/inputCardPowerRoot"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="6dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:layout_constraintTop_toBottomOf="@id/titlePowerRoot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Enter base number"
+                android:textColor="#009688"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/inputNumberPowerRoot"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="e.g. 2.5"
+                android:inputType="numberDecimal|numberSigned"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/rounded_input"
+                android:padding="10dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Enter exponent or root"
+                android:textColor="#009688"
+                android:textStyle="bold"
+                android:layout_marginTop="12dp"/>
+
+            <EditText
+                android:id="@+id/inputExpRoot"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="e.g. 3 (for power) or 2 (for root)"
+                android:inputType="numberDecimal|numberSigned"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/rounded_input"
+                android:padding="10dp"/>
+
+            <RadioGroup
+                android:id="@+id/radioGroupMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp">
+
+                <RadioButton
+                    android:id="@+id/rbExponent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Exponent"
+                    android:checked="true"/>
+
+                <RadioButton
+                    android:id="@+id/rbRoot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Root"
+                    android:layout_marginStart="16dp"/>
+            </RadioGroup>
+
+            <CheckBox
+                android:id="@+id/chkScientific"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Show scientific notation"
+                android:layout_marginTop="8dp"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCalculatePowerRoot"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="CALCULATE"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/blue_gradient"
+                android:layout_marginTop="14dp"/>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Result Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/resultCardPowerRoot"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="#E3F2FD"
+        app:layout_constraintTop_toBottomOf="@id/inputCardPowerRoot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/textResultPowerRoot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Result: --"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#1976D2"
+                android:layout_marginBottom="6dp"/>
+
+            <TextView
+                android:id="@+id/textInfoPowerRoot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Details: --"
+                android:textSize="14sp"
+                android:textColor="#00796B"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Bottom Bar -->
+    <LinearLayout
+        android:id="@+id/bottomBarPowerRoot"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="18dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnCopyPowerRoot"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="COPY"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/copy"
+            android:visibility="gone"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSharePowerRoot"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="SHARE"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/share"
+            android:visibility="gone"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnResetPowerRoot"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="RESET"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/restart"/>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
